@@ -40,16 +40,18 @@ These defaults are mandatory when an agent is asked to implement changes:
 - `--workspace-governance` enables cross-repo checks from `repo-scope.manifest.json`.
 - In project-local mode, generated governance artifacts are written to temp files by the canonical verifier.
 
-2. `/Users/jamiecraik/.codex/scripts/hook-governance/rollout_check.py`
+2. `${HOOK_GOVERNANCE_DIR}/rollout_check.py`
 - `--inventory` is required.
 - No default `docs/hooks-governance/repo-profile-matrix.json` fallback.
 
-3. `/Users/jamiecraik/.codex/scripts/hook-governance/evaluate_docstring_ratchet.py`
+3. `${HOOK_GOVERNANCE_DIR}/evaluate_docstring_ratchet.py`
 - `--classification` is required.
 - `--metrics` is required.
 - No default fallback to workspace-level docs artifacts.
 
 ## Scope Policy By Script
+
+External workspace tools are optional. Set `HOOK_GOVERNANCE_DIR` to the directory containing the two scripts only for explicit workspace checks. Set `GOVERNANCE_DATA` to the workspace evidence directory.
 
 1. Workspace-by-design scripts:
 - `inventory_repos.py`
@@ -72,16 +74,16 @@ These defaults are mandatory when an agent is asked to implement changes:
 Always pass explicit scope artifacts in direct script runs:
 
 ```bash
-python3 /Users/jamiecraik/.codex/scripts/hook-governance/rollout_check.py \
-  --inventory /Users/jamiecraik/dev/configs/codex/docs/hooks-governance/repo-profile-matrix.json \
+python3 "${HOOK_GOVERNANCE_DIR}/rollout_check.py" \
+  --inventory "${GOVERNANCE_DATA}/repo-profile-matrix.json" \
   --recovery-slo-hours 24 \
-  --out /Users/jamiecraik/dev/configs/codex/docs/hooks-governance/rollout-check-report.json
+  --out "${GOVERNANCE_DATA}/rollout-check-report.json"
 
-python3 /Users/jamiecraik/.codex/scripts/hook-governance/evaluate_docstring_ratchet.py \
-  --classification /Users/jamiecraik/dev/configs/codex/docs/hooks-governance/public-api-classification.json \
-  --metrics /Users/jamiecraik/dev/configs/codex/docs/hooks-governance/docstring-ratchet-metrics.json \
+python3 "${HOOK_GOVERNANCE_DIR}/evaluate_docstring_ratchet.py" \
+  --classification "${GOVERNANCE_DATA}/public-api-classification.json" \
+  --metrics "${GOVERNANCE_DATA}/docstring-ratchet-metrics.json" \
   --window-days 14 \
-  --out /Users/jamiecraik/dev/configs/codex/docs/hooks-governance/docstring-ratchet-report.json
+  --out "${GOVERNANCE_DATA}/docstring-ratchet-report.json"
 ```
 
 For project-local validation via wrapper:

@@ -16,7 +16,7 @@ Use this map to find task-level guidance quickly.
 
 ## Suggested docs folder structure
 ```text
-/Users/jamiecraik/dev/ralph-gold/docs/agents/
+docs/agents/
   01-instruction-map.md
   02-development-workflow.md
   03-validation-and-governance.md
@@ -26,9 +26,9 @@ Use this map to find task-level guidance quickly.
 ```
 
 ## Discovery order
-1. `/Users/jamiecraik/.codex/AGENTS.md`
-2. `/Users/jamiecraik/dev/ralph-gold/AGENTS.md`
-3. Linked docs in `/Users/jamiecraik/dev/ralph-gold/docs/agents/`
+1. Start at the repository root.
+2. `AGENTS.md`
+3. Linked docs in `docs/agents/`
 4. If instructions conflict, stop and ask which one wins
 
 ## Scope split

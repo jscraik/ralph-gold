@@ -14,7 +14,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd -P -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 PROJECT_ROOT="$(cd -P -- "$SCRIPT_DIR/.." && pwd -P)"
-CANONICAL_VERIFY_WORK="${CODEX_VERIFY_WORK_PATH:-$HOME/.codex/scripts/verify-work.sh}"
+CANONICAL_VERIFY_WORK="${CODEX_VERIFY_WORK_PATH:-}"
 SCOPE_MODE="project-local"
 FAST_MODE=0
 
@@ -68,7 +68,7 @@ echo "[verify-work] scope: $SCOPE_MODE"
 
 if [[ "$SCOPE_MODE" == "workspace" ]]; then
   if [[ ! -f "$CANONICAL_VERIFY_WORK" ]]; then
-    printf '❌ canonical verify-work script not found: %s\n' "$CANONICAL_VERIFY_WORK" >&2
+    printf '❌ set CODEX_VERIFY_WORK_PATH to a workspace verifier, missing file: %s\n' "$CANONICAL_VERIFY_WORK" >&2
     exit 1
   fi
   if [[ "$FAST_MODE" -eq 1 ]]; then
@@ -84,7 +84,7 @@ bash scripts/codex-preflight.sh --mode optional
 echo
 echo "==> plan-graph-validation"
 if [[ -f ".agent/PLANS.md" ]]; then
-  python3 /Users/jamiecraik/.codex/scripts/plan-graph-lint.py .agent/PLANS.md
+  uv run python scripts/check_plan.py .agent/PLANS.md
 else
   echo "[verify-work] skip plan-graph-validation: .agent/PLANS.md not found"
 fi
