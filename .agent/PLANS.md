@@ -2,7 +2,7 @@
 
 This ExecPlan is a living document. The sections `Progress`, `Surprises & Discoveries`, `Decision Log`, and `Outcomes & Retrospective` must be kept up to date as work proceeds.
 
-This repository uses `.agent/PLANS.md`. This document must be maintained in accordance with `/Users/jamiecraik/.codex/instructions/plans.md`.
+This repository uses `.agent/PLANS.md`. This document must be maintained in accordance with the plan contract below.
 
 ## Table of Contents
 
@@ -267,8 +267,7 @@ Run from `/Users/jamiecraik/dev/ralph-gold` using `zsh -lc`:
     uv run ralph --help
     uv run ralph --version
     uv run pytest -q
-    python3 /Users/jamiecraik/.codex/scripts/plan-graph-lint.py .agent/PLANS.md
-    /Users/jamiecraik/.codex/scripts/verify-work.sh
+    bash scripts/verify-work.sh
 
 For each slice, capture before/after behavior with exact commands and concise outputs.
 
@@ -295,7 +294,6 @@ Record these artifacts as slices complete:
     uv run pytest -q
     uv run ralph --help
     uv run ralph --version
-    python3 /Users/jamiecraik/.codex/scripts/plan-graph-lint.py .agent/PLANS.md
     artifacts/baseline/2026-03-04-t01-command-baseline.md
 
 ## Interfaces and Dependencies
@@ -309,11 +307,7 @@ Plan change note: Replaced legacy 2026-01-23 implementation narrative with an ex
 
 All significant implementation plans MUST use task graphs with explicit dependencies.
 
-Validation command:
-
-```bash
-python3 /Users/jamiecraik/.codex/scripts/plan-graph-lint.py .agent/PLANS.md
-```
+Before starting a plan, check that every task has a unique ID, each dependency names a task in the graph and no chain leads back to its starting task.
 
 Valid sample plan:
 
