@@ -8,18 +8,63 @@ from pathlib import Path
 import yaml
 
 
+class UniqueLoader(yaml.SafeLoader):
+    """Reject ambiguous plan mappings before they overwrite an earlier value."""
+
+    def construct_mapping(self, node, deep=False):
+        values = super().construct_mapping(node, deep=deep)
+        if len(values) != len(node.value):
+            raise ValueError("Duplicate YAML mapping key")
+        return values
+
+
+def plan_blocks(text: str):
+    marker = ""
+    language = ""
+    block = []
+    contract = False
+    required = False
+    for line in text.splitlines():
+        if marker:
+            closing = line.rstrip(" \t").lstrip(" ")
+            if (
+                not line.startswith("    ")
+                and len(closing) >= len(marker)
+                and set(closing) == {marker[0]}
+            ):
+                if language in {"yaml", "yml"}:
+                    yield "\n".join(block), contract
+                    required = False
+                marker = ""
+            else:
+                block.append(line)
+            continue
+        opening = re.fullmatch(r" {0,3}(`{3,}|~{3,})(.*)", line)
+        if opening:
+            marker, info = opening.groups()
+            language = info.strip().lower()
+            block = []
+        elif re.match(r"^ {0,3}#{1,2}(?:[ \t]|$)", line):
+            if required:
+                raise ValueError("Missing YAML graph in Task Graph Contract")
+            contract = (
+                line.strip().rstrip("#").rstrip().casefold() == "## task graph contract"
+            )
+            required = contract
+    if marker or required:
+        raise ValueError("Unclosed fence or missing Task Graph Contract graph")
+
+
 def validate(text: str) -> None:
     plans = 0
-    fences = re.compile(
-        r"^ {0,3}(?P<fence>(?P<marker>[`~])(?P=marker){2,})[ \t]*ya?ml[ \t]*\n"
-        r"(?P<body>.*?)^ {0,3}(?P=fence)(?P=marker)*[ \t]*$",
-        re.MULTILINE | re.DOTALL | re.IGNORECASE,
-    )
-    for match in fences.finditer(text):
-        block = match["body"]
-        data = yaml.safe_load(block)
+    for block, contract in plan_blocks(text):
+        data = yaml.load(block, Loader=UniqueLoader)
         if not isinstance(data, dict) or "tasks" not in data:
+            if contract:
+                raise ValueError("Missing tasks in Task Graph Contract")
             continue
+        if not isinstance(data["tasks"], list):
+            raise TypeError("Expected a task list")
         graph: dict[str, list[str]] = {}
         for task in data["tasks"]:
             name, deps = task["id"], task["depends_on"]
