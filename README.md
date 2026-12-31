@@ -1228,7 +1228,7 @@ See `CODE_OF_CONDUCT.md`.
 uv run python scripts/check_plan.py .agent/PLANS.md
 ```
 
-3. Set `CODEX_VERIFY_WORK_PATH` to the absolute path of your trusted workspace verifier before invoking the wrapper. Without it the wrapper exits before running checks.
+3. Local verification needs no workspace verifier. Only for `--workspace-governance`, set `CODEX_VERIFY_WORK_PATH` to the absolute path of your trusted workspace verifier.
 
 ```bash
 bash scripts/verify-work.sh --fast

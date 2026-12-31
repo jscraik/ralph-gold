@@ -51,7 +51,7 @@ These defaults are mandatory when an agent is asked to implement changes:
 
 ## Scope Policy By Script
 
-Set `CODEX_VERIFY_WORK_PATH` to the absolute path of your trusted workspace verifier before invoking the wrapper. Without it the wrapper exits before running checks. Set `HOOK_GOVERNANCE_DIR` to the directory containing the two scripts only for explicit workspace checks. Set `GOVERNANCE_DATA` to the workspace evidence directory.
+Local verification needs no workspace verifier. Only for `--workspace-governance`, set `CODEX_VERIFY_WORK_PATH` to the absolute path of your trusted workspace verifier. Set `HOOK_GOVERNANCE_DIR` to the directory containing the two scripts only for explicit workspace checks. Set `GOVERNANCE_DATA` to the workspace evidence directory.
 
 1. Workspace-by-design scripts:
 - `inventory_repos.py`
