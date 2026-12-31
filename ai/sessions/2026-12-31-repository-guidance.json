@@ -1,0 +1,12 @@
+{
+  "tool": "codex",
+  "files_touched": [
+    "AGENTS.md",
+    "ai/prompts/2026-12-31-repository-guidance.yaml",
+    "ai/sessions/2026-12-31-repository-guidance.json"
+  ],
+  "summary": "Reviewed the guidance diff and checked patch reversibility. No application code changed.",
+  "commands": [
+    "git diff --cached --check"
+  ]
+}

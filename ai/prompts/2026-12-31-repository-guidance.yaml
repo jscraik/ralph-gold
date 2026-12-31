@@ -1,0 +1,5 @@
+id: 2026-12-31-repository-guidance
+tool: codex
+mode: normal
+task: "Remove the external Dots requirement from repository guidance and preserve local checks."
+outputs_expected: ["AGENTS.md"]
