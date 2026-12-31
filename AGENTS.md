@@ -13,6 +13,10 @@ ralph-gold is a uv-first Python CLI orchestrator for deterministic multi-agent w
 - Non-standard build/typecheck commands: none.
 - Default compatibility posture: canonical-only.
 
+Follow `memoryPolicy` in `harness.contract.json` for project sessions. Read
+local project memory at the start and record a summary at closeout. Exclude
+secrets and report unavailable tooling without claiming these steps ran.
+
 ## Tooling essentials
 - Run shell commands with `zsh -lc`.
 - Prefer `rg`, `fd`, and `jq` for search, file discovery, and JSON.
