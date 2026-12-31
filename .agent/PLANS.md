@@ -158,7 +158,7 @@ Enable a v1.1 release that is easier to use for humans, easier to automate for A
 
 ## Context and Orientation
 
-Core CLI entrypoint is `/Users/jamiecraik/dev/ralph-gold/src/ralph_gold/cli.py`. Core loop runtime is `/Users/jamiecraik/dev/ralph-gold/src/ralph_gold/loop.py`. JSON output helpers are in `/Users/jamiecraik/dev/ralph-gold/src/ralph_gold/json_response.py` and `/Users/jamiecraik/dev/ralph-gold/src/ralph_gold/output.py`. Authorization behavior currently lives in `/Users/jamiecraik/dev/ralph-gold/src/ralph_gold/authorization.py` and is invoked in loop execution. User docs are primarily `/Users/jamiecraik/dev/ralph-gold/README.md` and `/Users/jamiecraik/dev/ralph-gold/docs/COMMANDS.md`.
+Core CLI entrypoint is `src/ralph_gold/cli.py`. Core loop runtime is `src/ralph_gold/loop.py`. JSON output helpers are in `src/ralph_gold/json_response.py` and `src/ralph_gold/output.py`. Authorization behavior currently lives in `src/ralph_gold/authorization.py` and is invoked in loop execution. User docs are primarily `README.md` and `docs/COMMANDS.md`.
 
 In this plan, a “slice” means a merge-safe, independently testable change set. “Simple mode” means reduced cognitive load defaults; “Expert mode” means complete command/flag surface and advanced controls. “Machine contract” means versioned and stable JSON response fields suitable for automation.
 
@@ -262,7 +262,7 @@ tasks:
 
 ## Concrete Steps
 
-Run from `/Users/jamiecraik/dev/ralph-gold` using `zsh -lc`:
+Run from the repository root using `zsh -lc`:
 
     uv run ralph --help
     uv run ralph --version
@@ -298,7 +298,7 @@ Record these artifacts as slices complete:
 
 ## Interfaces and Dependencies
 
-Maintain compatibility for existing entrypoints in `/Users/jamiecraik/dev/ralph-gold/src/ralph_gold/cli.py` and `/Users/jamiecraik/dev/ralph-gold/src/ralph_gold/loop.py` while introducing modular internals. Ensure JSON helpers in `/Users/jamiecraik/dev/ralph-gold/src/ralph_gold/json_response.py` and `/Users/jamiecraik/dev/ralph-gold/src/ralph_gold/output.py` carry versioned response metadata. Ensure authorization enforcement in `/Users/jamiecraik/dev/ralph-gold/src/ralph_gold/authorization.py` is applied wherever writes are orchestrated.
+Maintain compatibility for existing entrypoints in `src/ralph_gold/cli.py` and `src/ralph_gold/loop.py` while introducing modular internals. Ensure JSON helpers in `src/ralph_gold/json_response.py` and `src/ralph_gold/output.py` carry versioned response metadata. Ensure authorization enforcement in `src/ralph_gold/authorization.py` is applied wherever writes are orchestrated.
 
 Plan change note: Replaced legacy 2026-01-23 implementation narrative with an execution-ready dependency graph for the v1.1 simplification and hardening program, per stakeholder request for phased low-risk delivery.
 

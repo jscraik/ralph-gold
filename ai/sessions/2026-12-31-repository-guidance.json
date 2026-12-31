@@ -1,15 +1,27 @@
 {
   "tool": "codex",
   "started_at": "2026-12-31T20:38:21Z",
-  "ended_at": "2026-12-31T20:40:08Z",
+  "ended_at": "2026-12-31T21:27:40Z",
   "files_touched": [
+    ".agent/PLANS.md",
     "AGENTS.md",
+    "README.md",
     "ai/prompts/2026-12-31-repository-guidance.yaml",
-    "ai/sessions/2026-12-31-repository-guidance.json"
+    "ai/sessions/2026-12-31-repository-guidance.json",
+    "docs/agents/01-instruction-map.md",
+    "docs/agents/03-validation-and-governance.md",
+    "docs/agents/hook-governance-scope-defaults.md",
+    "scripts/check_plan.py",
+    "scripts/verify-work.sh",
+    "tests/test_local_plan_graph.py"
   ],
   "tests_run": [
-    "git diff --cached --check"
+    "git diff --cached --check",
+    "bash -n scripts/verify-work.sh",
+    "uv run python -m pytest -q -c /dev/null tests/test_local_plan_graph.py",
+    "bash scripts/verify-work.sh --fast",
+    "bash scripts/verify-work.sh --fast --workspace-governance"
   ],
   "human_verification": "Pending independent review.",
-  "notes": "Initial checkout through signed commit, timed from the local reflog. Reviewed the guidance diff and checked patch reversibility. No application code changed."
+  "notes": "Scope includes guidance, verifier selection, YAML plan validation and regression tests. Eleven graph cases passed. Fast local verification passed. Workspace mode correctly rejected an unset verifier. The hosted pytest check passed on e0cdd2eb."
 }
