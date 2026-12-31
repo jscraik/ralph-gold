@@ -307,7 +307,10 @@ Plan change note: Replaced legacy 2026-01-23 implementation narrative with an ex
 
 All significant implementation plans MUST use task graphs with explicit dependencies.
 
-Before starting a plan, check that every task has a unique ID, each dependency names a task in the graph and no chain leads back to its starting task.
+Give each task a unique ID within its plan. Every `depends_on` ID must name
+a task in that plan. Check that no dependency chain returns to its starting
+task. For an optional `external_dep`, open the referenced plan and verify the
+task there. If the plan is unavailable, record the dependency as unverified.
 
 Valid sample plan:
 
