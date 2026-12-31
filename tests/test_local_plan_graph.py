@@ -22,7 +22,9 @@ def test_plan_graph(tmp_path: Path, tasks: str, valid: bool) -> None:
     plan = tmp_path / "PLANS.md"
     plan.write_text(f"```yaml\ntasks: {tasks}\n```\n", encoding="utf-8")
     script = Path(__file__).resolve().parents[1] / "scripts/check_plan.py"
-    result = subprocess.run([sys.executable, str(script), str(plan)], capture_output=True)
+    result = subprocess.run(
+        [sys.executable, str(script), str(plan)], capture_output=True, check=False
+    )
     assert (result.returncode == 0) is valid, result.stderr
 
 
@@ -35,7 +37,9 @@ def test_invalid_second_plan(tmp_path: Path, fence: str) -> None:
         encoding="utf-8",
     )
     script = Path(__file__).resolve().parents[1] / "scripts/check_plan.py"
-    result = subprocess.run([sys.executable, str(script), str(plan)], capture_output=True)
+    result = subprocess.run(
+        [sys.executable, str(script), str(plan)], capture_output=True, check=False
+    )
     assert result.returncode and b"unknown dependencies" in result.stderr
 
 

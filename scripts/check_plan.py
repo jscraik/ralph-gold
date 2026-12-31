@@ -13,7 +13,7 @@ def validate(text: str) -> None:
     fences = re.compile(
         r"^ {0,3}(?P<fence>(?P<marker>[`~])(?P=marker){2,})[ \t]*ya?ml[ \t]*\n"
         r"(?P<body>.*?)^ {0,3}(?P=fence)(?P=marker)*[ \t]*$",
-        re.M | re.S | re.I,
+        re.MULTILINE | re.DOTALL | re.IGNORECASE,
     )
     for match in fences.finditer(text):
         block = match["body"]
