@@ -1225,10 +1225,10 @@ See `CODE_OF_CONDUCT.md`.
 2. Validate plan graph:
 
 ```bash
-python3 /Users/jamiecraik/.codex/scripts/plan-graph-lint.py .agent/PLANS.md
+uv run python scripts/check_plan.py .agent/PLANS.md
 ```
 
-3. Run canonical verification:
+3. Set `CODEX_VERIFY_WORK_PATH` to the absolute path of your trusted workspace verifier before invoking the wrapper. Without it the wrapper exits before running checks.
 
 ```bash
 bash scripts/verify-work.sh --fast
@@ -1240,7 +1240,5 @@ bash scripts/verify-work.sh --fast
 uv run python scripts/check_version_sync.py
 ```
 
-5. Follow global scaffold policy:
-
-- `/Users/jamiecraik/.codex/instructions/agent-first-scaffold-spec.md`
+5. Follow the [repository validation guide](docs/agents/03-validation-and-governance.md).
 <!-- AGENT-FIRST-WORKFLOW:END -->

@@ -24,3 +24,16 @@ def test_plan_graph(tmp_path: Path, tasks: str, valid: bool) -> None:
     script = Path(__file__).resolve().parents[1] / "scripts/check_plan.py"
     result = subprocess.run([sys.executable, str(script), str(plan)], capture_output=True)
     assert (result.returncode == 0) is valid, result.stderr
+
+
+@pytest.mark.parametrize("fence", ["  ```", "````", "~~~"])
+def test_invalid_second_plan(tmp_path: Path, fence: str) -> None:
+    plan = tmp_path / "PLANS.md"
+    plan.write_text(
+        "```yaml\ntasks: [{id: a, depends_on: []}]\n```\n"
+        f"{fence}yaml\ntasks: [{{id: b, depends_on: [missing]}}]\n{fence}\n",
+        encoding="utf-8",
+    )
+    script = Path(__file__).resolve().parents[1] / "scripts/check_plan.py"
+    result = subprocess.run([sys.executable, str(script), str(plan)], capture_output=True)
+    assert result.returncode and b"unknown dependencies" in result.stderr
