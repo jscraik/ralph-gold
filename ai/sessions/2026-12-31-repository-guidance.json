@@ -1,12 +1,15 @@
 {
   "tool": "codex",
+  "started_at": "2026-12-31T20:38:21Z",
+  "ended_at": "2026-12-31T20:40:08Z",
   "files_touched": [
     "AGENTS.md",
     "ai/prompts/2026-12-31-repository-guidance.yaml",
     "ai/sessions/2026-12-31-repository-guidance.json"
   ],
-  "summary": "Reviewed the guidance diff and checked patch reversibility. No application code changed.",
-  "commands": [
+  "tests_run": [
     "git diff --cached --check"
-  ]
+  ],
+  "human_verification": "Pending independent review.",
+  "notes": "Initial checkout through signed commit, timed from the local reflog. Reviewed the guidance diff and checked patch reversibility. No application code changed."
 }
