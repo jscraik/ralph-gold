@@ -11,13 +11,11 @@ import yaml
 def validate(text: str) -> None:
     plans = 0
     fences = re.compile(
-        r"^ {0,3}(?P<fence>`{3,}|~{3,})[ \t]*ya?ml[ \t]*\n"
-        r"(?P<body>.*?)^ {0,3}(?P=fence)(?P<extra>[`~]*)[ \t]*$",
+        r"^ {0,3}(?P<fence>(?P<marker>[`~])(?P=marker){2,})[ \t]*ya?ml[ \t]*\n"
+        r"(?P<body>.*?)^ {0,3}(?P=fence)(?P=marker)*[ \t]*$",
         re.M | re.S | re.I,
     )
     for match in fences.finditer(text):
-        if match["extra"].strip(match["fence"][0]):
-            raise ValueError("Mixed closing fence")
         block = match["body"]
         data = yaml.safe_load(block)
         if not isinstance(data, dict) or "tasks" not in data:

@@ -37,3 +37,15 @@ def test_invalid_second_plan(tmp_path: Path, fence: str) -> None:
     script = Path(__file__).resolve().parents[1] / "scripts/check_plan.py"
     result = subprocess.run([sys.executable, str(script), str(plan)], capture_output=True)
     assert result.returncode and b"unknown dependencies" in result.stderr
+
+
+@pytest.mark.parametrize("marker,other", [("`", "~"), ("~", "`")])
+def test_mixed_markers_are_yaml_content(tmp_path: Path, marker: str, other: str) -> None:
+    plan = tmp_path / "PLANS.md"
+    plan.write_text(
+        f"{marker * 3}yaml\nnotes: |\n  {marker * 3}{other}\n"
+        f"tasks: [{{id: build, depends_on: []}}]\n{marker * 4}\n",
+        encoding="utf-8",
+    )
+    script = Path(__file__).resolve().parents[1] / "scripts/check_plan.py"
+    subprocess.run([sys.executable, str(script), str(plan)], check=True)
