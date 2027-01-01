@@ -50,12 +50,6 @@ except ImportError:
     AIOHTTP_AVAILABLE = False
 
 try:
-    from bs4 import BeautifulSoup  # noqa: F401
-    BS4_AVAILABLE = True
-except ImportError:
-    BS4_AVAILABLE = False
-
-try:
     from playwright.async_api import async_playwright  # noqa: F401
     PLAYWRIGHT_AVAILABLE = True
 except ImportError:

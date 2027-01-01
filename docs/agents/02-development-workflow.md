@@ -5,11 +5,11 @@ last_validated: 2026-02-28
 # Development workflow
 
 ## Project structure
-- Core code: `/Users/jamiecraik/dev/ralph-gold/src/ralph_gold/`
-- Tests: `/Users/jamiecraik/dev/ralph-gold/tests/`
-- Docs: `/Users/jamiecraik/dev/ralph-gold/docs/`
-- VS Code bridge extension: `/Users/jamiecraik/dev/ralph-gold/vscode/ralph-bridge/`
-- Install helpers: `/Users/jamiecraik/dev/ralph-gold/scripts/`
+- Core code: `src/ralph_gold/`
+- Tests: `tests/`
+- Docs: `docs/`
+- VS Code bridge extension: `vscode/ralph-bridge/`
+- Install helpers: `scripts/`
 
 ## Build, test, and dev commands
 - `uv sync`

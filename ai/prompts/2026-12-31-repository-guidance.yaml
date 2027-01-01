@@ -1,0 +1,6 @@
+id: pr-repository-guidance-2026-12-31
+tool: codex
+mode: normal
+task: "Remove external policy dependencies, validate plan graphs locally, clarify verifier scope and test Markdown fences."
+constraints: ["Preserve local checks", "Exclude private information"]
+outputs_expected: [".agent/PLANS.md", "AGENTS.md", "README.md", "ai/prompts/2026-12-31-repository-guidance.yaml", "ai/sessions/2026-12-31-repository-guidance.json", "docs/agents/01-instruction-map.md", "docs/agents/02-development-workflow.md", "docs/agents/03-validation-and-governance.md", "docs/agents/hook-governance-scope-defaults.md", "scripts/check_plan.py", "scripts/verify-work.sh", "tests/test_local_plan_graph.py"]

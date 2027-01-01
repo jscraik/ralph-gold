@@ -2,7 +2,7 @@
 
 This ExecPlan is a living document. The sections `Progress`, `Surprises & Discoveries`, `Decision Log`, and `Outcomes & Retrospective` must be kept up to date as work proceeds.
 
-This repository uses `.agent/PLANS.md`. This document must be maintained in accordance with `/Users/jamiecraik/.codex/instructions/plans.md`.
+This repository uses `.agent/PLANS.md`. This document must be maintained in accordance with the plan contract below.
 
 ## Table of Contents
 
@@ -158,7 +158,7 @@ Enable a v1.1 release that is easier to use for humans, easier to automate for A
 
 ## Context and Orientation
 
-Core CLI entrypoint is `/Users/jamiecraik/dev/ralph-gold/src/ralph_gold/cli.py`. Core loop runtime is `/Users/jamiecraik/dev/ralph-gold/src/ralph_gold/loop.py`. JSON output helpers are in `/Users/jamiecraik/dev/ralph-gold/src/ralph_gold/json_response.py` and `/Users/jamiecraik/dev/ralph-gold/src/ralph_gold/output.py`. Authorization behavior currently lives in `/Users/jamiecraik/dev/ralph-gold/src/ralph_gold/authorization.py` and is invoked in loop execution. User docs are primarily `/Users/jamiecraik/dev/ralph-gold/README.md` and `/Users/jamiecraik/dev/ralph-gold/docs/COMMANDS.md`.
+Core CLI entrypoint is `src/ralph_gold/cli.py`. Core loop runtime is `src/ralph_gold/loop.py`. JSON output helpers are in `src/ralph_gold/json_response.py` and `src/ralph_gold/output.py`. Authorization behavior currently lives in `src/ralph_gold/authorization.py` and is invoked in loop execution. User docs are primarily `README.md` and `docs/COMMANDS.md`.
 
 In this plan, a “slice” means a merge-safe, independently testable change set. “Simple mode” means reduced cognitive load defaults; “Expert mode” means complete command/flag surface and advanced controls. “Machine contract” means versioned and stable JSON response fields suitable for automation.
 
@@ -262,13 +262,12 @@ tasks:
 
 ## Concrete Steps
 
-Run from `/Users/jamiecraik/dev/ralph-gold` using `zsh -lc`:
+Run from the repository root using `zsh -lc`:
 
     uv run ralph --help
     uv run ralph --version
     uv run pytest -q
-    python3 /Users/jamiecraik/.codex/scripts/plan-graph-lint.py .agent/PLANS.md
-    /Users/jamiecraik/.codex/scripts/verify-work.sh
+    bash scripts/verify-work.sh
 
 For each slice, capture before/after behavior with exact commands and concise outputs.
 
@@ -295,12 +294,11 @@ Record these artifacts as slices complete:
     uv run pytest -q
     uv run ralph --help
     uv run ralph --version
-    python3 /Users/jamiecraik/.codex/scripts/plan-graph-lint.py .agent/PLANS.md
     artifacts/baseline/2026-03-04-t01-command-baseline.md
 
 ## Interfaces and Dependencies
 
-Maintain compatibility for existing entrypoints in `/Users/jamiecraik/dev/ralph-gold/src/ralph_gold/cli.py` and `/Users/jamiecraik/dev/ralph-gold/src/ralph_gold/loop.py` while introducing modular internals. Ensure JSON helpers in `/Users/jamiecraik/dev/ralph-gold/src/ralph_gold/json_response.py` and `/Users/jamiecraik/dev/ralph-gold/src/ralph_gold/output.py` carry versioned response metadata. Ensure authorization enforcement in `/Users/jamiecraik/dev/ralph-gold/src/ralph_gold/authorization.py` is applied wherever writes are orchestrated.
+Maintain compatibility for existing entrypoints in `src/ralph_gold/cli.py` and `src/ralph_gold/loop.py` while introducing modular internals. Ensure JSON helpers in `src/ralph_gold/json_response.py` and `src/ralph_gold/output.py` carry versioned response metadata. Ensure authorization enforcement in `src/ralph_gold/authorization.py` is applied wherever writes are orchestrated.
 
 Plan change note: Replaced legacy 2026-01-23 implementation narrative with an execution-ready dependency graph for the v1.1 simplification and hardening program, per stakeholder request for phased low-risk delivery.
 
@@ -309,11 +307,10 @@ Plan change note: Replaced legacy 2026-01-23 implementation narrative with an ex
 
 All significant implementation plans MUST use task graphs with explicit dependencies.
 
-Validation command:
-
-```bash
-python3 /Users/jamiecraik/.codex/scripts/plan-graph-lint.py .agent/PLANS.md
-```
+Give each task a unique ID within its plan. Every `depends_on` ID must name
+a task in that plan. Check that no dependency chain returns to its starting
+task. For an optional `external_dep`, open the referenced plan and verify the
+task there. If the plan is unavailable, record the dependency as unverified.
 
 Valid sample plan:
 

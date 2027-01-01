@@ -13,23 +13,15 @@ ralph-gold is a uv-first Python CLI orchestrator for deterministic multi-agent w
 - Non-standard build/typecheck commands: none.
 - Default compatibility posture: canonical-only.
 
+Follow `memoryPolicy` in `harness.contract.json` for project sessions. Read
+local project memory at the start and record a summary at closeout. Exclude
+secrets and report unavailable tooling without claiming these steps ran.
+
 ## Tooling essentials
 - Run shell commands with `zsh -lc`.
 - Prefer `rg`, `fd`, and `jq` for search, file discovery, and JSON.
-- Before choosing tools, read `/Users/jamiecraik/.codex/instructions/tooling.md`.
 - Ask before adding dependencies or system settings.
 - Execution mode: single-threaded by default; do not parallelize or spawn subagents unless explicitly requested.
-
-## References (informational)
-- Global protocol index: `/Users/jamiecraik/.codex/AGENTS.md`
-- Security baseline: `/Users/jamiecraik/.codex/instructions/standards.md`
-- RVCP source of truth: `/Users/jamiecraik/.codex/instructions/rvcp-common.md`
-
-## Global discovery order
-1. `/Users/jamiecraik/.codex/AGENTS.md`
-2. Nearest repo `AGENTS.md`
-3. Linked instruction files
-4. If conflicts appear, pause and ask which instruction wins
 
 ## Documentation map
 ### Table of Contents
@@ -38,29 +30,13 @@ ralph-gold is a uv-first Python CLI orchestrator for deterministic multi-agent w
 - [Validation and governance](docs/agents/03-validation-and-governance.md)
 - [Contradictions and cleanup](docs/agents/04-contradictions-and-cleanup.md)
 
-## Local Memory usage
-- Follow `/Users/jamiecraik/.codex/instructions/local-memory.md`.
-- Mandatory workflow before durable notes:
-  - `bootstrap(mode="minimal", include_questions=true, session_id="repo:<name>:task:<id>")`
-  - `search(query="...", session_id="repo:<name>:task:<id>")`
+## Local notes
 - Store durable facts only; never store secrets, tokens, keys, or PII.
 
-<!-- AGENT-FIRST-SCAFFOLD:START -->
-## Agent-First Scaffold Contract (managed by ~/.codex)
+## Project verification
 
-This repository uses marker-based scaffold blocks in `AGENTS.md`, `.agent/PLANS.md`, and `README.md`.
-
-Validation commands:
-- `python3 /Users/jamiecraik/.codex/scripts/plan-graph-lint.py .agent/PLANS.md`
-- `/Users/jamiecraik/.codex/scripts/verify-work.sh`
-
-Scaffold references (available on disk):
-- `/Users/jamiecraik/.codex/AGENTS.md`
-- `/Users/jamiecraik/.codex/instructions/README.checklist.md`
-- `/Users/jamiecraik/.codex/instructions/standards.md`
-- `/Users/jamiecraik/.codex/instructions/rvcp-common.md`
-- `/Users/jamiecraik/.codex/instructions/plans.md`
-<!-- AGENT-FIRST-SCAFFOLD:END -->
+Run `bash scripts/test-with-artifacts.sh all` for test evidence.
+Keep task IDs and dependencies in `.agent/PLANS.md` when maintaining a plan.
 
 ## Flaky Test Artifact Capture
 - Run `bash scripts/test-with-artifacts.sh all` to emit machine-readable flaky evidence under `artifacts/test`.
@@ -75,7 +51,6 @@ Scaffold references (available on disk):
   - `artifacts/test/*-results.json` (when supported by test runner)
   - `artifacts/test/artifact-manifest.json`
 - Keep artifact filenames stable (no timestamps in filenames) so recurring flake scans can compare runs.
-
 
 ## Philosophy
 
@@ -126,25 +101,3 @@ See `ai/prompts/.template.yaml` and `ai/sessions/.template.json` for required fi
 ## PR Template
 
 All PRs must use `.github/PULL_REQUEST_TEMPLATE.md` which includes required AI disclosure sections.
-
-<!-- AGENT-FIRST-SCAFFOLD:START -->
-## Agent-First Scaffold Contract (managed by ~/.codex)
-
-This repository participates in Jamie's global agent-first scaffold program.
-
-Required global references:
-- `/Users/jamiecraik/.codex/instructions/openai-agent-workflow-playbook.md`
-- `/Users/jamiecraik/.codex/instructions/README.checklist.md`
-- `/Users/jamiecraik/.codex/instructions/validator-contracts.md`
-- `/Users/jamiecraik/.codex/instructions/strict-toggle-governance.md`
-- `/Users/jamiecraik/.codex/instructions/agent-first-scaffold-spec.md`
-
-Repo-level requirements:
-- Maintain `.agent/PLANS.md` using `tasks / id / depends_on` contract.
-- Validate plan files with:
-  `python3 /Users/jamiecraik/.codex/scripts/plan-graph-lint.py <plan-file>`
-- Run canonical verification:
-  `/Users/jamiecraik/.codex/scripts/verify-work.sh`
-
-State model: `S0 -> S1 -> S2 -> S3 -> S4 -> S5` with rollback to `Sx` on critical governance events.
-<!-- AGENT-FIRST-SCAFFOLD:END -->
