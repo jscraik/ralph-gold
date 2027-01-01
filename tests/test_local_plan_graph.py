@@ -72,6 +72,14 @@ def test_mixed_markers_are_yaml_content(
         ("## Task Graph Contract\n~~~yaml\ntask: []\n~~~", False),
         ("## Task Graph Contract", False),
         (
+            "~~~yaml\ntasks: [{id: a, depends_on: [missing], !!value depends_on: []}]\n~~~",
+            False,
+        ),
+        ("~~~yaml\ntasks: []\n!!value tasks: [{id: a, depends_on: []}]\n~~~", False),
+        ("~~~yaml\nmetadata: {true: a, yes: b}\n~~~", False),
+        ("~~~yaml\nmetadata: {11: a, 0xB: b}\n~~~", False),
+        ("~~~yaml\nmetadata: {'11': a, 11: b}\n~~~", True),
+        (
             "~~~yaml\ndefaults: &d {id: base, depends_on: []}\ntasks: [{<<: *d, id: build}]\n~~~",
             True,
         ),

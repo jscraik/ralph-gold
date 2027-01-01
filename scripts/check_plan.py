@@ -15,10 +15,16 @@ class UniqueLoader(yaml.SafeLoader):
         # Inspect explicit keys before SafeLoader expands inherited defaults.
         node = super().compose_mapping_node(anchor)
         keys = set()
+        merge_key = object()
         for key, _ in node.value:
             if not isinstance(key, yaml.ScalarNode):
                 raise TypeError("Plan keys must be scalars")
-            identity = (key.tag, key.value)
+            if key.tag == "tag:yaml.org,2002:merge":
+                identity = merge_key
+            elif key.tag == "tag:yaml.org,2002:value":
+                identity = key.value  # SafeLoader converts this tag to str.
+            else:
+                identity = self.construct_object(key)
             if identity in keys:
                 raise ValueError("Duplicate YAML mapping key")
             keys.add(identity)
