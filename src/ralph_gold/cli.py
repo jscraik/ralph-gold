@@ -219,8 +219,8 @@ def _doctor_check_github(project_root: Path, args: argparse.Namespace) -> int:
                 try:
                     user_data = gh_auth.api_call("GET", "/user")
                     gh_cli_result["user"] = user_data.get("login")
-                except Exception as e:
-                    logger.debug("Failed to get gh CLI user data: %s", e)
+                except Exception:
+                    logger.debug("GitHub account lookup failed")
             else:
                 gh_cli_result["error"] = "installed but not authenticated"
         except GitHubAuthError as e:
@@ -234,8 +234,8 @@ def _doctor_check_github(project_root: Path, args: argparse.Namespace) -> int:
                 try:
                     user_data = token_auth.api_call("GET", "/user")
                     token_result["user"] = user_data.get("login")
-                except Exception as e:
-                    logger.debug("Failed to get token user data: %s", e)
+                except Exception:
+                    logger.debug("GitHub account lookup failed")
             else:
                 token_result["error"] = "invalid or expired"
         except GitHubAuthError as e:
