@@ -159,6 +159,7 @@ Configure GitHub branch protection (or rulesets) on `main`:
 
 ## Review guidance
 
-When changing policy, check the harness contract, contributor guide, agent instructions, agent governance docs and PR template for consistency. Include tests and validation evidence for policy, workflow and gate changes. Treat any reduction in required checks or reviews as high risk.
-
-Use a `.js` extension for local imports in TypeScript source.
+When changing policy, check the harness contract, contributor guide, agent instructions, agent
+governance docs and PR template for consistency. Include tests and validation evidence for
+policy, workflow and gate changes. Treat any reduction in required checks or reviews as high
+risk.
