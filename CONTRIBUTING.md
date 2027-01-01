@@ -7,12 +7,6 @@
 - [Branching and PR rule](#branching-and-pr-rule)
 - [Branch name policy](#branch-name-policy)
 - [Required pre-merge gates](#required-pre-merge-gates)
-- [Greptile setup baseline](#greptile-setup-baseline)
-- [Greptile config hierarchy](#greptile-config-hierarchy)
-- [Greptile merge logic for multi-scope pull requests](#greptile-merge-logic-for-multi-scope-pull-requests)
-- [Greptile confidence score policy](#greptile-confidence-score-policy)
-- [Greptile strictness policy](#greptile-strictness-policy)
-- [Greptile training and feedback loop](#greptile-training-and-feedback-loop)
 - [Recommended security scanner baseline](#recommended-security-scanner-baseline)
 - [Review artifacts requirement](#review-artifacts-requirement)
 - [Credential-safe evidence snippets](#credential-safe-evidence-snippets)
@@ -24,8 +18,7 @@
 - No direct push to `main`.
 - Pull request required for every merge.
 - Required checks must pass before merge.
-- Greptile + Codex review artifacts are required before merge.
-- Greptile must be configured correctly using the `grepfile` skill with all required Greptile files present.
+- Record an independent Codex review before merging.
 - The coding agent must not approve its own PR; review must be independent.
 - Merge only after all gates pass.
 - Delete branch/worktree after merge.
@@ -117,68 +110,6 @@ Co-Authored-By: Name <email>
 
 Types: `feat`, `fix`, `chore`, `docs`, `refactor`, `test`, `style`, `perf`, `ci`, `build`, `revert`
 
-## Greptile setup baseline
-
-- Greptile must be configured correctly before relying on Greptile review gates.
-- Use the `grepfile` skill to set up/refresh all required Greptile files for this repository.
-- If Greptile files are missing or stale, treat the review gate as blocked and do not merge.
-- Required local structure:
-  - `.greptile/config.json`
-  - `.greptile/rules.md`
-  - `.greptile/files.json`
-- Independent validation is mandatory: the coding agent cannot approve its own changes.
-
-## Greptile config hierarchy
-
-When settings conflict, use this precedence (highest first):
-
-1. Org-enforced rules from the Greptile dashboard.
-2. Directory-scoped `.greptile/` folders (cascading inheritance).
-3. `greptile.json` legacy repo-wide config (ignored if `.greptile/` exists in the same directory).
-4. Dashboard defaults.
-
-## Greptile merge logic for multi-scope pull requests
-
-For PRs touching multiple directories with different configs:
-
-- Strictness: use the most restrictive value (`MAX`).
-- `fileChangeLimit`: use the smallest value (`MIN`).
-- Comment types: union all requested comment types.
-- Boolean settings: if any scope enables it, treat as enabled (`OR`).
-
-## Greptile confidence score policy
-
-Use confidence score as a merge gate signal:
-
-- `5/5`: production-ready, merge allowed.
-- `4/5`: minor polish, merge allowed after non-logic fixes.
-- `3/5`: implementation issues, must address feedback and re-review.
-- `2/5`: significant bugs, blocked.
-- `0-1/5`: critical issues, blocked.
-
-## Greptile strictness policy
-
-- Level 1 (Verbose): required for security-critical directories and new project setup.
-- Level 2 (Default): required baseline for PRs targeting `main`/production branches.
-- Level 3 (Critical-only): reserved for stable, non-critical internal infrastructure.
-
-Important indexing caveat:
-
-- `ignorePatterns` excludes files from review only; it does **not** exclude indexing.
-- Large binaries/assets and `node_modules` must be excluded at repository/dashboard indexing level.
-
-## Greptile training and feedback loop
-
-- Developers must provide regular 👍/👎 feedback on review comments.
-- A 👎 should include a brief rationale to train the system.
-- Commit analysis and the 3-ignore rule are active signals and must be respected.
-- New repositories should expect a 2-3 week calibration period.
-
-Manual trigger standards:
-
-- Use `@greptileai` on draft PRs or when settings/context changed and a forced re-review is needed.
-- Use targeted prompts for scoped checks (for example: `@greptileai check for memory leaks`).
-
 ## Recommended security scanner baseline
 
 For repositories that use Harness, recommend installing these scanners as project prerequisites:
@@ -198,12 +129,10 @@ Recommended policy:
 
 Each PR must include:
 
-- Greptile review artifact (URL, report, or comment reference).
 - Codex review artifact (URL, report, or comment reference).
-- Greptile confidence score for the PR.
 - Confirmation that reviewer agent is independent from coding agent.
 
-If either artifact is missing, block merge until it is added or explicitly waived by repository policy.
+If required review evidence is missing, block merge until it is added or explicitly waived by repository policy.
 
 ## Credential-safe evidence snippets
 
