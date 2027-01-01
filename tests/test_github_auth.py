@@ -324,3 +324,26 @@ class TestCreateAuth:
         with patch.dict(os.environ, {}, clear=True):
             with pytest.raises(GitHubAuthError, match="token not found"):
                 create_auth(auth_method="token")
+
+
+def test_doctor_json_distinguishes_lookup_failures_without_exception_text(
+    tmp_path, caplog, monkeypatch
+):
+    from ralph_gold import cli
+
+    monkeypatch.setattr(cli, "get_output_config", lambda: Mock(format="json"))
+    rendered = Mock()
+    monkeypatch.setattr(cli, "print_json_output", rendered)
+    caplog.set_level("DEBUG", logger=cli.__name__)
+    with (
+        patch("ralph_gold.github_auth.GhCliAuth") as gh,
+        patch("ralph_gold.github_auth.TokenAuth") as bearer,
+    ):
+        gh.return_value.api_call.side_effect = GitHubAuthError("GitHub API call timed out: private-detail")
+        bearer.return_value.api_call.side_effect = GitHubAuthError("GitHub API rate limit exceeded. private-detail")
+        assert cli._doctor_check_github(tmp_path, Mock()) == 0
+    output = json.dumps(rendered.call_args.args[0])
+    assert "private-detail" not in output + caplog.text
+    for message in ("gh CLI account lookup timed out", "Token account lookup rate limited"):
+        assert message in output
+        assert message in caplog.text

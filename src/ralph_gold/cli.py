@@ -219,8 +219,9 @@ def _doctor_check_github(project_root: Path, args: argparse.Namespace) -> int:
                 try:
                     user_data = gh_auth.api_call("GET", "/user")
                     gh_cli_result["user"] = user_data.get("login")
-                except Exception:
-                    logger.debug("GitHub account lookup failed")
+                except (GitHubAuthError, OSError, AttributeError) as exc:
+                    gh_cli_result["error"] = _lookup_failure("gh CLI", exc)
+                    logger.debug("%s", gh_cli_result["error"])
             else:
                 gh_cli_result["error"] = "installed but not authenticated"
         except GitHubAuthError as e:
@@ -234,8 +235,9 @@ def _doctor_check_github(project_root: Path, args: argparse.Namespace) -> int:
                 try:
                     user_data = token_auth.api_call("GET", "/user")
                     token_result["user"] = user_data.get("login")
-                except Exception:
-                    logger.debug("GitHub account lookup failed")
+                except (GitHubAuthError, OSError, AttributeError) as exc:
+                    token_result["error"] = _lookup_failure("Token", exc)
+                    logger.debug("%s", token_result["error"])
             else:
                 token_result["error"] = "invalid or expired"
         except GitHubAuthError as e:
@@ -270,8 +272,8 @@ def _doctor_check_github(project_root: Path, args: argparse.Namespace) -> int:
                     f"       User: {user_data.get('login', 'unknown')}",
                     level="normal",
                 )
-            except Exception as e:
-                logger.debug("Failed to get gh CLI user data: %s", e)
+            except (GitHubAuthError, OSError, AttributeError) as exc:
+                logger.debug("%s", _lookup_failure("gh CLI", exc))
 
             return 0
         else:
@@ -300,8 +302,8 @@ def _doctor_check_github(project_root: Path, args: argparse.Namespace) -> int:
                     f"       User: {user_data.get('login', 'unknown')}",
                     level="normal",
                 )
-            except OSError as e:
-                logger.debug("State load failed: %s", e)
+            except (GitHubAuthError, OSError, AttributeError) as exc:
+                logger.debug("%s", _lookup_failure("Token", exc))
 
             return 0
         else:
@@ -321,6 +323,15 @@ def _doctor_check_github(project_root: Path, args: argparse.Namespace) -> int:
     )
 
     return 2
+
+
+def _lookup_failure(method: str, exc: Exception) -> str:
+    """Report only fixed categories, never the upstream error or request details."""
+    if isinstance(exc, TimeoutError) or str(exc).startswith("GitHub API call timed out:"):
+        return f"{method} account lookup timed out"
+    if str(exc).startswith("GitHub API rate limit exceeded."):
+        return f"{method} account lookup rate limited"
+    return f"{method} account lookup failed"
 
 
 def _doctor_tools(project_root: Path) -> int:
