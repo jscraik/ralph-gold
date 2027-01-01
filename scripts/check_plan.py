@@ -11,11 +11,18 @@ import yaml
 class UniqueLoader(yaml.SafeLoader):
     """Reject ambiguous plan mappings before they overwrite an earlier value."""
 
-    def construct_mapping(self, node, deep=False):
-        values = super().construct_mapping(node, deep=deep)
-        if len(values) != len(node.value):
-            raise ValueError("Duplicate YAML mapping key")
-        return values
+    def compose_mapping_node(self, anchor):
+        # Inspect explicit keys before SafeLoader expands inherited defaults.
+        node = super().compose_mapping_node(anchor)
+        keys = set()
+        for key, _ in node.value:
+            if not isinstance(key, yaml.ScalarNode):
+                raise TypeError("Plan keys must be scalars")
+            identity = (key.tag, key.value)
+            if identity in keys:
+                raise ValueError("Duplicate YAML mapping key")
+            keys.add(identity)
+        return node
 
 
 def plan_blocks(text: str):
